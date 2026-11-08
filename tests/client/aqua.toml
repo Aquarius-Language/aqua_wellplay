@@ -6,7 +6,7 @@ name = "aqua_wellplay_tests"
 version = "0.1.0"
 entry = "main.aqua"
 sources = ["main.aqua"]
-platforms = ["windows", "linux"]
+platforms = ["windows", "linux", "macos"]
 
 [dependencies]
 Aqua_JSON-RPC = { path = "../../libraries/Aqua_JSON-RPC", version = "1.0.0" }

@@ -6,7 +6,7 @@ name = "aqua_wellplay"
 version = "0.1.0"
 entry = "server/main.aqua"
 sources = ["server/main.aqua", "server/workspace.aqua", "server/notebooks.aqua", "server/kernel.aqua", "server/protocol.aqua", "server/examples.aqua", "server/windows.aqua"]
-platforms = ["windows", "linux"]
+platforms = ["windows", "linux", "macos"]
 
 [dependencies]
 Aqua_JSON-RPC = { path = "libraries/Aqua_JSON-RPC", version = "1.0.0" }

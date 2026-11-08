@@ -35,6 +35,7 @@ try {
     if (-not $examples.Contains('EXAMPLES_OK')) { throw 'An example failed.' }
 } finally {
     # The server and every cell program it started.
-    & taskkill.exe /PID $server.Id /T /F | Out-Null
+    if ($IsWindows -or $env:OS -eq 'Windows_NT') { & taskkill.exe /PID $server.Id /T /F | Out-Null }
+    else { & pkill -TERM -P $server.Id 2>$null; Stop-Process -Id $server.Id -Force -ErrorAction SilentlyContinue }
     Remove-Item -LiteralPath $work -Recurse -Force -ErrorAction SilentlyContinue
 }
