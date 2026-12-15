@@ -44,12 +44,15 @@ try {
 
     Write-Host 'aqua_wellplay: server (standalone executable)'
     $target = if ($IsWindows) { 'windows' } elseif ($IsMacOS) { 'macos' } else { 'linux' }
-    $name = if ($IsWindows) { 'aqua_wellplay.exe' } else { 'aqua_wellplay' }
+    # macOS executables are signed .app bundles; aqua finds aqua_wellplay.app/Contents/MacOS/aqua_wellplay beside it.
+    $name = if ($IsWindows) { 'aqua_wellplay.exe' } elseif ($IsMacOS) { 'aqua_wellplay.app' } else { 'aqua_wellplay' }
     # The export puts the runtime's optional DLLs beside the executable; the server needs none of them, so only the
-    # executable joins the package.
+    # executable (on macOS the bundle, whose launcher is signed with them) joins the package.
     $staging = Join-Path $work 'server'
     Invoke-Aqua @('build', $root, '--target', $target, '-o', (Join-Path $staging $name))
-    Copy-Item -LiteralPath (Join-Path $staging $name) -Destination (Join-Path $Output $name) -Force
+    $destination = Join-Path $Output $name
+    if (Test-Path -LiteralPath $destination) { Remove-Item -LiteralPath $destination -Recurse -Force }
+    Copy-Item -LiteralPath (Join-Path $staging $name) -Destination $destination -Recurse -Force
     Write-Host "aqua_wellplay: $(Join-Path $Output $name)"
 } finally {
     $env:AQUA_BOTTLE_HOME = $savedBottles
